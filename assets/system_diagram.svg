@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 720" font-family="'Segoe UI', Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="940" height="720" fill="#f8f9fa" rx="12"/>
+
+  <!-- Title -->
+  <rect x="20" y="16" width="900" height="44" rx="8" fill="#1a1a2e"/>
+  <text x="470" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="white" letter-spacing="1">Music Recommender System — Architecture Diagram</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION LABELS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <text x="100" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#555" letter-spacing="1">INPUT</text>
+  <text x="470" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#555" letter-spacing="1">RAG PIPELINE</text>
+  <text x="840" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#555" letter-spacing="1">OUTPUT</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- USER PROFILE BOX (Input) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="94" width="160" height="200" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="20" y="94" width="160" height="32" rx="10" fill="#3b82f6"/>
+  <rect x="20" y="112" width="160" height="14" fill="#3b82f6"/>
+  <text x="100" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="white">User Profile</text>
+  <text x="36" y="146" font-size="11" fill="#1e3a8a">• favorite_genre</text>
+  <text x="36" y="163" font-size="11" fill="#1e3a8a">• favorite_mood</text>
+  <text x="36" y="180" font-size="11" fill="#1e3a8a">• target_energy</text>
+  <text x="36" y="197" font-size="11" fill="#1e3a8a">• likes_acoustic</text>
+  <text x="36" y="224" font-size="10" fill="#374151" font-style="italic">9 test profiles defined</text>
+  <text x="36" y="240" font-size="10" fill="#374151" font-style="italic">in main.py (A–I)</text>
+  <text x="36" y="256" font-size="10" fill="#374151" font-style="italic">incl. edge cases</text>
+  <text x="36" y="272" font-size="10" fill="#374151" font-style="italic">and adversarial inputs</text>
+
+  <!-- Arrow: User Profile → RAG Pipeline -->
+  <line x1="182" y1="194" x2="238" y2="194" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="210" y="186" text-anchor="middle" font-size="9" fill="#3b82f6">prefs dict</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- RAG PIPELINE OUTER BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="242" y="94" width="470" height="310" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="477" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d" letter-spacing="1">recommend_songs() — recommender.py</text>
+
+  <!-- ── RETRIEVER BOX ── -->
+  <rect x="258" y="122" width="196" height="168" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="258" y="122" width="196" height="28" rx="8" fill="#22c55e"/>
+  <rect x="258" y="138" width="196" height="12" fill="#22c55e"/>
+  <text x="356" y="141" text-anchor="middle" font-size="12" font-weight="bold" fill="white">RETRIEVER</text>
+  <text x="274" y="166" font-size="10" fill="#14532d" font-weight="bold">Model: all-MiniLM-L6-v2</text>
+  <text x="274" y="181" font-size="10" fill="#166534">(SentenceTransformer)</text>
+  <text x="274" y="200" font-size="10" fill="#14532d">1. Encode all songs</text>
+  <text x="274" y="215" font-size="10" fill="#14532d">   as vectors</text>
+  <text x="274" y="230" font-size="10" fill="#14532d">2. Encode user prefs</text>
+  <text x="274" y="245" font-size="10" fill="#14532d">   as query vector</text>
+  <text x="274" y="260" font-size="10" fill="#14532d">3. Cosine similarity</text>
+  <text x="274" y="275" font-size="10" fill="#14532d">4. Return top candidates</text>
+
+  <!-- Arrow: Retriever → Agent -->
+  <line x1="456" y1="206" x2="502" y2="206" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="479" y="198" text-anchor="middle" font-size="9" fill="#16a34a">top-k</text>
+  <text x="479" y="218" text-anchor="middle" font-size="9" fill="#16a34a">candidates</text>
+
+  <!-- ── CLAUDE AGENT BOX ── -->
+  <rect x="504" y="122" width="196" height="200" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <rect x="504" y="122" width="196" height="28" rx="8" fill="#ca8a04"/>
+  <rect x="504" y="138" width="196" height="12" fill="#ca8a04"/>
+  <text x="602" y="141" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CLAUDE AGENT</text>
+  <text x="520" y="166" font-size="10" fill="#713f12" font-weight="bold">Model: claude-opus-4-7</text>
+  <text x="520" y="183" font-size="10" fill="#78350f">• Receives candidates +</text>
+  <text x="520" y="198" font-size="10" fill="#78350f">  user prefs as context</text>
+  <text x="520" y="215" font-size="10" fill="#78350f">• Re-ranks songs</text>
+  <text x="520" y="230" font-size="10" fill="#78350f">• Scores 0.0 – 1.0</text>
+  <text x="520" y="247" font-size="10" fill="#78350f">• Generates 2–4 natural</text>
+  <text x="520" y="262" font-size="10" fill="#78350f">  language reasons</text>
+  <text x="520" y="279" font-size="10" fill="#78350f">• Enforces JSON schema</text>
+  <text x="520" y="296" font-size="10" fill="#78350f">  output (_RAG_SCHEMA)</text>
+
+  <!-- Arrow down from RAG to Data Store label -->
+  <text x="356" y="308" text-anchor="middle" font-size="10" fill="#15803d" font-style="italic">reads songs from</text>
+  <line x1="356" y1="313" x2="356" y2="344" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- DATA STORE BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="242" y="346" width="196" height="52" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="274" y="366" font-size="11" font-weight="bold" fill="#4c1d95">Data Store: data/songs.csv</text>
+  <text x="274" y="382" font-size="10" fill="#5b21b6">18 songs · 9 attributes each</text>
+  <text x="274" y="394" font-size="10" fill="#5b21b6">(genre, mood, energy, tempo…)</text>
+
+  <!-- Arrow: Data Store → Retriever (upward) -->
+  <line x1="340" y1="346" x2="340" y2="292" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-purple)"/>
+
+  <!-- Arrow: RAG Pipeline → Output -->
+  <line x1="714" y1="222" x2="762" y2="222" stroke="#ca8a04" stroke-width="2" marker-end="url(#arrow-gold)"/>
+  <text x="738" y="214" text-anchor="middle" font-size="9" fill="#92400e">ranked</text>
+  <text x="738" y="234" text-anchor="middle" font-size="9" fill="#92400e">results</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- OUTPUT BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="764" y="122" width="156" height="200" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <rect x="764" y="122" width="156" height="32" rx="10" fill="#e11d48"/>
+  <rect x="764" y="140" width="156" height="14" fill="#e11d48"/>
+  <text x="842" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Recommendations</text>
+  <text x="780" y="172" font-size="10" fill="#881337" font-weight="bold">Per recommendation:</text>
+  <text x="780" y="189" font-size="10" fill="#9f1239">• song dict</text>
+  <text x="780" y="205" font-size="10" fill="#9f1239">  (title, artist, genre)</text>
+  <text x="780" y="222" font-size="10" fill="#9f1239">• score (float)</text>
+  <text x="780" y="239" font-size="10" fill="#9f1239">• reasons[ ]</text>
+  <text x="780" y="256" font-size="10" fill="#9f1239">  (2–4 statements)</text>
+  <text x="780" y="278" font-size="10" fill="#be185d" font-style="italic">printed to stdout</text>
+  <text x="780" y="293" font-size="10" fill="#be185d" font-style="italic">by print_recommendations()</text>
+  <text x="780" y="308" font-size="10" fill="#be185d" font-style="italic">in main.py</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- DIVIDER -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <line x1="20" y1="430" x2="920" y2="430" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="470" y="446" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b7280" letter-spacing="2">TESTING &amp; EVALUATION</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- UNIT TESTS BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="456" width="250" height="160" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <rect x="20" y="456" width="250" height="30" rx="10" fill="#0284c7"/>
+  <rect x="20" y="472" width="250" height="14" fill="#0284c7"/>
+  <text x="145" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Automated Unit Tests</text>
+  <text x="36" y="502" font-size="10" fill="#075985" font-weight="bold">tests/test_recommender.py</text>
+  <text x="36" y="520" font-size="10" fill="#0c4a6e">✓ Recommendations sorted by score</text>
+  <text x="36" y="537" font-size="10" fill="#0c4a6e">✓ Explanation returns non-empty</text>
+  <text x="36" y="554" font-size="10" fill="#0c4a6e">✓ Top result matches genre/mood</text>
+  <text x="36" y="576" font-size="10" fill="#075985" font-weight="bold">Automated — no human required</text>
+  <text x="36" y="593" font-size="10" fill="#075985">Run via pytest</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- INTEGRATION / HUMAN-IN-LOOP BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="290" y="456" width="260" height="160" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <rect x="290" y="456" width="260" height="30" rx="10" fill="#db2777"/>
+  <rect x="290" y="472" width="260" height="14" fill="#db2777"/>
+  <text x="420" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Integration Test Profiles (main.py)</text>
+  <text x="306" y="502" font-size="10" fill="#831843" font-weight="bold">9 Hardcoded User Profiles (A–I):</text>
+  <text x="306" y="519" font-size="10" fill="#9d174d">A–C: Happy-path baselines</text>
+  <text x="306" y="535" font-size="10" fill="#9d174d">D:   Extreme all-max values</text>
+  <text x="306" y="551" font-size="10" fill="#9d174d">E:   Silent / all-zero profile</text>
+  <text x="306" y="567" font-size="10" fill="#9d174d">F:   Contradictory preferences</text>
+  <text x="306" y="583" font-size="10" fill="#9d174d">G:   Ghost genre not in catalog</text>
+  <text x="306" y="599" font-size="10" fill="#9d174d">H–I: Tie-breaker &amp; minimal fields</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- HUMAN REVIEW BOX -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="570" y="456" width="350" height="160" rx="10" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+  <rect x="570" y="456" width="350" height="30" rx="10" fill="#d97706"/>
+  <rect x="570" y="472" width="350" height="14" fill="#d97706"/>
+  <text x="745" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Human Review &amp; Evaluation (model_card.md)</text>
+  <text x="586" y="502" font-size="10" fill="#78350f" font-weight="bold">Human analyst checks AI outputs for:</text>
+  <text x="586" y="519" font-size="10" fill="#92400e">• Score plausibility — baselines A–C score ≥ 0.95</text>
+  <text x="586" y="535" font-size="10" fill="#92400e">• Edge-case behavior — ghost profile caps at 0.45</text>
+  <text x="586" y="551" font-size="10" fill="#92400e">• Bias analysis — genre/mood dominate (55% weight)</text>
+  <text x="586" y="567" font-size="10" fill="#92400e">• Explanation quality — reasoning is factual &amp; relevant</text>
+  <text x="586" y="583" font-size="10" fill="#92400e">• No crashes on malformed or adversarial input</text>
+  <text x="586" y="599" font-size="10" fill="#78350f" font-weight="bold">Findings documented and stored in model_card.md</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ARROWS from components to testing section -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- main.py arrow down to integration tests -->
+  <line x1="470" y1="404" x2="420" y2="454" stroke="#db2777" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-pink)"/>
+  <!-- output to human review -->
+  <line x1="842" y1="324" x2="842" y2="454" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-gold)"/>
+  <text x="856" y="392" font-size="9" fill="#92400e" transform="rotate(90,856,392)">outputs reviewed</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- LEGEND -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="632" width="900" height="74" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="36" y="650" font-size="10" font-weight="bold" fill="#374151">Legend:</text>
+  <rect x="90" y="639" width="14" height="14" fill="#3b82f6" rx="2"/>
+  <text x="110" y="650" font-size="10" fill="#374151">User input</text>
+  <rect x="185" y="639" width="14" height="14" fill="#22c55e" rx="2"/>
+  <text x="205" y="650" font-size="10" fill="#374151">Retriever (embeddings)</text>
+  <rect x="330" y="639" width="14" height="14" fill="#ca8a04" rx="2"/>
+  <text x="350" y="650" font-size="10" fill="#374151">Claude Agent (LLM)</text>
+  <rect x="470" y="639" width="14" height="14" fill="#7c3aed" rx="2"/>
+  <text x="490" y="650" font-size="10" fill="#374151">Data store</text>
+  <rect x="560" y="639" width="14" height="14" fill="#e11d48" rx="2"/>
+  <text x="580" y="650" font-size="10" fill="#374151">Output</text>
+  <rect x="630" y="639" width="14" height="14" fill="#0284c7" rx="2"/>
+  <text x="650" y="650" font-size="10" fill="#374151">Automated tests</text>
+  <rect x="750" y="639" width="14" height="14" fill="#d97706" rx="2"/>
+  <text x="770" y="650" font-size="10" fill="#374151">Human review</text>
+  <line x1="36" y1="670" x2="70" y2="670" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <text x="78" y="673" font-size="10" fill="#374151">data flow</text>
+  <line x1="160" y1="670" x2="194" y2="670" stroke="#555" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow-gray)"/>
+  <text x="202" y="673" font-size="10" fill="#374151">read / reference</text>
+  <text x="470" y="695" text-anchor="middle" font-size="9" fill="#9ca3af" font-style="italic">All processing in Python 3 · External APIs: Anthropic Claude (LLM) · Hugging Face (SentenceTransformer embeddings) · NumPy (cosine similarity)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ARROW MARKERS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ca8a04"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#db2777"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+</svg>

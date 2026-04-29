@@ -1,3 +1,6 @@
 pandas
 pytest
 streamlit
+anthropic
+numpy
+sentence-transformers
