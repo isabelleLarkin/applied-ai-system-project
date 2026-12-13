@@ -20,61 +20,88 @@ The system follows a Retrieval-Augmented Generation (RAG) pipeline. A user profi
 
 Correctness is checked at two levels: automated unit tests in `tests/test_recommender.py` verify sort order and explanation output, while nine hardcoded integration profiles in `main.py` (covering happy-path, adversarial, and edge cases) are reviewed by a human analyst against the criteria documented in `model_card.md`.
 
+```mermaid
+flowchart TD
+    A["User Preference Profile"] --> B["SentenceTransformer"]
+    C["Song Catalog (CSV)"] --> B
+    B --> D["Semantic Embeddings"]
+    D --> E["Cosine Similarity Retrieval"]
+    E --> F["Relevant Candidate Songs"]
+    F --> G["Claude LLM"]
+    G --> H["Candidate Reranking"]
+    H --> I["Recommendation Scores"]
+    H --> J["Natural Language Explanations"]
+    I --> K["Final Recommendations"]
+    J --> K
+```
+
+
 ---
+
 
 ## Setup Instructions
 
 ### Prerequisites
 
 - Python 3.9 or higher
-- An Anthropic API key ([get one here](https://console.anthropic.com/))
+- An Anthropic API key
 
-### Steps
+### Installation
 
-1. **Clone the repository**
+**1. Clone the repository**
 
-   ```bash
-   git clone <repo-url>
-   cd applied-ai-system-final
-   ```
+```bash
+git clone https://github.com/isabelleLarkin/applied-ai-system-project.git
+cd applied-ai-system-project
+```
 
-2. **Create and activate a virtual environment**
+**2. Create a virtual environment**
 
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # Mac / Linux
-   .venv\Scripts\activate         # Windows
-   ```
+```bash
+python -m venv .venv
+```
 
-3. **Install dependencies**
+**3. Activate the environment**
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+macOS / Linux:
+```bash
+source .venv/bin/activate
+```
 
-4. **Set your Anthropic API key**
+Windows PowerShell:
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   export ANTHROPIC_API_KEY=your_api_key_here   # Mac / Linux
-   set ANTHROPIC_API_KEY=your_api_key_here      # Windows
-   ```
+**4. Install dependencies**
 
-5. **Run the recommender**
+```bash
+pip install -r requirements.txt
+```
 
-   ```bash
-   python -m src.main
-   ```
+**5. Configure your Anthropic API key**
 
-   The program will run all nine test profiles and print ranked recommendations with scores and explanations to the terminal.
+macOS / Linux:
+```bash
+export ANTHROPIC_API_KEY="your_api_key_here"
+```
 
-6. **Run the tests**
+Windows PowerShell:
+```powershell
+$env:ANTHROPIC_API_KEY="your_api_key_here"
+```
 
-   ```bash
-   pytest
-   ```
+**6. Run the application**
 
-   All tests are in `tests/test_recommender.py`.
+```bash
+python -m src.main
+```
 
+**7. Run automated tests**
+
+```bash
+pytest
+```
 ---
 
 ## Sample Interactions
